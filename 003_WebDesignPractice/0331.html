@@ -1,0 +1,68 @@
+<html>
+<head>
+    <title>0331筆記-JS輸出</title>
+    <meta charset="UTF-8">
+    <!--HTML註解-->
+    <style>
+    /*CSS註解*/
+    </style>
+    
+    <script>
+    //JS單行註解
+    /*JS多行註解*/
+    
+    function hello() {
+        //跳出一個輸入框，顯示「你是誰？」
+        name = prompt("你是誰？");
+        //顯示一個對話框，讓使用者點擊「確定」或「取消」
+        confirm("請確認名稱為" + name);
+        //顯示訊息在開發者工具的主控台
+        console.log("hello" + name);
+        //跳出一個提示框，顯示「Hello, name!」
+        alert("Hello, " + name + "!");
+
+        //取得HTML中id="msg"的元素
+        elm = document.getElementById("msg");
+        //修改elm裡的HTML內容。
+        elm.innerHTML = name + "您好！";
+        //elm.innerHTML:元素內容(標籤包住的東西)
+        //elm.outerHTML:元素本身(包含自己的標籤在內)
+    }
+
+    function get(id) {
+        return document.getElementById(id);
+    }
+    
+    function calc() {
+        elm1 = get("n1");
+        elm2 = get("n2");
+
+        n1 = parseInt(elm1.value);
+        if (isNaN(n1)) n1 = 0;
+        n2 = parseInt(elm2.value);
+        if (isNaN(n2)) n2 = 0;
+
+        get("ans").value = n1 + n2;
+    }
+    </script>
+</head>
+<body>
+    <p><a href="index.html">回首頁</a></p>
+    <h2>0331筆記-JS輸出</h2>
+
+    <p><button onclick="hello()">打招呼！</button>
+    <div id="msg"></div></p>
+    <hr>
+
+    <input type="text" id="n1">+<input type="text" id="n2">
+    <input type="button" onclick="calc()" value="等於">
+    <!--可改寫 <buttom onclick="clac();">等於</buttom> -->
+    <input type="text" id="ans">
+
+    <p>password:<br><input type="password"></p>
+    <p>number:<br><input type="number"></p>
+    <p>datetime-local:<br><input type="datetime-local"></p>
+    <p>color:<br><input type="color"></p>
+    <p>file:<br><input type="file"></p>
+</body>
+</html>

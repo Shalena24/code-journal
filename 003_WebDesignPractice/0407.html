@@ -1,0 +1,78 @@
+<html>
+<head>
+    <title>0407筆記-JavaScript事件(Event)</title>
+    <meta charset="UTF-8">
+    <style>
+        #mouseCanvas {
+            width: 600px;
+            height: 600px;
+            border: 1px solid black;
+        }
+    </style>
+
+    <script>
+        function msMove(event) {
+            msPos = document.getElementById("mousePos");
+            //msPos.innerHTML = "("+event.x+")";
+            msPos.innerHTML = `(${event.x},${event.y})`;
+        }
+        /*
+        function msEnter(event) {console.log("enter");}
+        function msLeave(event) {console.log("leave");}
+        function msOver(event) {console.log("over");}
+        function msOut(event) {console.log("out");}
+        
+        function msDown(event) {console.log("down");}
+        function msUp(event) {console.log("up");}
+        function msClick(event) {console.log("click");}
+        function msWheel(event) {console.log("wheel");}
+        */
+
+        function kbDown(event) {
+            kbOut = document.getElementById("kbOut");
+            kbOut.innerHTML = event.key;
+        }
+        /*
+        function kbUp(event) {console.log("kbup");}
+        function kbPress(event) {console.log("kbpress");}
+        */
+        
+        function ready(event) {
+            console.log("page ready!");
+        }
+        
+        console.log("before loading");
+    </script>
+</head>
+
+<body onload="ready(event)">
+    <p><a href="index.html">回首頁</a></p>
+    <h2>0407筆記-JavaScript事件(Event)</h2>
+    <hr>
+
+    <div id="mousePos">(x,y)</div>
+    <div id="mouseCanvas" onmousemove="msMove(event);"></div>
+    <!--
+    onmousemove="msMove(event);"
+    onmouseenter="msEnter(event);"
+    onmouseleave="msLeave(event);"
+    onmouseover="msOver(event);"
+    onmouseout="msOut(event);"
+    onmousedown="msDown(event);"
+    onmouseup="msUp(event);" 
+    onclick="msClick(event);"
+    onmousewheel="msWheel(event);"
+    -->
+    <hr>
+    
+    <div id="kbOut">kbOut</div>
+    <input type="text" placeholder="kbIn" onkeydown="kbDown(event);" >
+    <!--
+    onkeydown="kbDown(event);"
+    onkeyup="kbUp(event);"
+    onkeypress="kbPress(event);"
+    -->
+
+    <script>console.log("page loading...");</script>
+</body>
+</html>

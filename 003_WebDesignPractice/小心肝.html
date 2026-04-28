@@ -1,0 +1,242 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>小心肝</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-image: url('pic/Blackboard.png');
+            background-size: 100% 100%;
+        }
+
+        #HP {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+        }
+
+        #HP img {
+            width: 50px;
+        }
+
+        #startScreen {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: url('pic/BlackBoard.png');
+            background-size: 100% 100%;
+            z-index: 9999;
+        }
+
+        #title {
+            color: white;
+            font-size: 120px;
+            font-family: "LXGW WenKai TC", cursive;
+            letter-spacing: 10px;
+            margin-bottom: 10px;
+        }
+
+        #startBtn {
+            color: rgba(255,255,255,0.9);
+            font-size: 32px;
+            font-family: "LXGW WenKai TC", cursive;
+            cursor: pointer;
+        }
+
+        #startBtn:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+
+        #gameover {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            color: white;
+            font-size: 120px;
+            font-family: "LXGW WenKai TC", cursive;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body onload="gameInit();">
+    <div id="startScreen">
+        <div id="title">小心肝</div>
+        <div id="startBtn">- 遊戲開始 -</div>
+    </div>
+    <div id="HP"></div>
+    <canvas id="game"></canvas>
+    <div id="gameover"><b>GAME OVER</b></div>
+
+    <script>
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");
+
+        let hp, burdens, index;
+        let mouse;
+        let gameTime;
+        let starting = false;
+
+        const burdenEvents = [
+            "國語文","英語文","數學","物理","化學","生物","地球科學","地理","歷史","公民與社會",
+            "校訂必修","多元選修","美術","音樂","體育","本土語文","生涯規劃","生命教育","生活科技","資訊科技",
+            
+            "補習班","第一次期中考","第二次期中考","第三次期中考","繁星校排",
+
+            "自然科學領域探究與實作成果","社會領域探究活動成果",
+
+            "高中自主學習計畫與成果",
+            "競賽表現","中學生閱讀心得寫作比賽","全國高級中等學校小論文寫作比賽","學科能力競賽","科學展覽競賽",
+            "檢定證照","APCS","GEPT","TOEIC","TOEFL","IELTS",
+            "服務學習經驗","班級幹部","衛生糾察","交通糾察",
+            "社團活動經驗","社團瘋年祭","電腦研究社","生物研究社","演辯社","全球學習聯盟","社聯會","學生會","社團成果展",
+
+            "第一次模擬考","第二模擬考","第三次模擬考","第四次模擬考",
+            "高中英語聽力測驗","學科能力測驗",
+            "寄發成績單","志願選填","繁星校內分發","第一階段篩選結果",
+            "第二階段甄試報名","甄試報名費","登記面試時間","規劃交通住宿",
+            "自傳","高中學習歷程反思","就讀動機","未來學習計畫與生涯規劃","多元表現綜整心得",
+            "上傳審查資料","模擬面試","面試","上機考","紙筆測驗","第二階段篩選結果",
+            "登記就讀志願序","公告統一分發結果",
+            "第五模擬考","第六次模擬考","第七次模擬考",
+            "分科測驗"
+        ];
+
+        function gameInit() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            hp = 6;
+            index = 0;
+            burdens = [];
+            mouse = {x: canvas.width / 2, y: canvas.height / 2};
+
+            document.addEventListener("mousemove", (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+        }
+
+        function gameStart() {
+            document.getElementById("startScreen").style.display = "none";
+            
+            updateHP();
+            
+            starting = true;
+            gameTime = setInterval(eventGeneration, 2000);
+
+            update();
+        }
+
+        function gameOver() {
+            starting = false;
+            clearInterval(gameTime);
+            document.getElementById("gameover").style.display = "block";
+        }
+
+        function updateHP() {
+            const HealthPoints = document.getElementById("HP");
+            HealthPoints.innerHTML = "";
+            for (let i = 0; i < hp; i++) {
+                let img = document.createElement("img");
+                img.src = "pic/HealthPoints.png";
+                HealthPoints.appendChild(img);
+            }
+        }
+
+        function eventGeneration() {
+            if (index >= burdenEvents.length) return;
+
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * canvas.height;
+
+            burdens.push({x, y, name:burdenEvents[index]});
+            index++;
+        }
+
+        function drawPlayer() {
+            ctx.beginPath();
+            ctx.arc(mouse.x, mouse.y, 10, 0, Math.PI * 2);
+            ctx.fillStyle = "white";
+            ctx.fill();
+        }
+
+        function drawEvents() {
+            ctx.font = '40px "LXGW WenKai TC"';
+
+            for (let i = 0; i < burdens.length; i++) {
+                let b = burdens[i];
+
+                ctx.fillText(b.name, b.x, b.y);
+
+                let dx = mouse.x - b.x;
+                let dy = mouse.y - b.y;
+                let dist = Math.hypot(dx, dy);
+
+                let speed = 4;
+                if (dist > 0) {
+                    b.x += (dx / dist) * speed;
+                    b.y += (dy / dist) * speed;
+                }
+
+                for (let j = 0; j < burdens.length; j++) {
+                    if (i !== j) {
+                        let other = burdens[j];
+
+                        let dx2 = b.x - other.x;
+                        let dy2 = b.y - other.y;
+                        let dist2 = Math.hypot(dx2, dy2);
+
+                        let minDist = 70;
+
+                        if (dist2 < minDist && dist2 > 0) {
+                            let force = (minDist - dist2) / minDist * 2;
+
+                            b.x += (dx2 / dist2) * force;
+                            b.y += (dy2 / dist2) * force;
+
+                            other.x -= (dx2 / dist2) * force * 0.5;
+                            other.y -= (dy2 / dist2) * force * 0.5;
+                        }
+                    }
+                }
+
+                if (dist < 20) {
+                    hp--;
+                    updateHP();
+                    burdens.splice(i, 1);
+                    i--;
+                    if (hp <= 0) {
+                        gameOver();
+                    }
+                }
+            }
+        }
+
+        function update() {
+            if (!starting) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawPlayer();
+            drawEvents();
+
+            requestAnimationFrame(update);
+        }
+
+        document.getElementById("startBtn").addEventListener("click", gameStart);
+    </script>
+</body>
+</html>

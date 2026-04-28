@@ -1,0 +1,85 @@
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>0303筆記-表格、CSS簡介</title>
+	<style>
+		/*CSS註解*/
+		/*標籤、#id、.class*/
+		/*selector{
+			CSS屬性:設定檔;
+		}*/
+
+		/*區塊元素(margin+border+padding+內容)*/
+		div {
+			height:50px;
+
+			/*div預設是區塊元素(block)，顯示成行內元素(inline)*/
+			display:inline;
+
+			background-color:yellow;
+
+			/*設定邊框 黑色、實線*/
+			border:3px black solid;
+
+			margin:5px;
+			padding:1px;
+			/*
+			2:上&下 左&右
+			3:上 左&右 下
+			4:上 右 下 左
+			*/
+		}
+		span {
+			/*span預設是行內元素(inline)，顯示成區塊元素(block)*/
+			display: block;
+			/*同時擁有行內元素與區塊元素特性*/
+			display: inline-block
+		}
+		/*
+		顯示方式      可設寬高  預設換行
+		inline         不可    不會換行
+		block          可設    自動換行
+		inline-block   可設    不會換行
+		*/
+	</style>
+</head>
+<body>
+	<p><a href="index.html">回首頁</a></p>
+	<h2>0303筆記-表格、CSS簡介</h2>
+
+	<div>123</div>
+	<div>12</div>
+	<div>1</div>
+	<div>123</div>
+	<hr>
+
+	<table border="1" cellspacing="3" cellpadding="6">
+	<thead>
+		<tr>
+			<th colspan="2">1-1</th>
+			<td>1-2</td>
+			<td>1-3</td>
+			<td>1-4</td>
+		</tr>
+		<tr>
+			<th rowspan="2">2-1</th>
+			<td>2-2</td>
+			<th colspan="2" rowspan="2">2-3</th>
+			<td>2-4</td>
+		</tr>
+		<tr>
+			<td>3-1</td>
+			<td>3-2</td>
+			<td>3-3</td>
+			<td>3-4</td>
+		</tr>
+		<tr>
+			<td>4-1</td>
+			<td>4-2</td>
+			<td>4-3</td>
+			<td>4-4</td>
+		</tr>
+	</thead>
+	</table>
+</body>
+</html>

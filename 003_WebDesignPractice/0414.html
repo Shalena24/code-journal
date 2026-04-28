@@ -1,0 +1,110 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>0414筆記-JS計時器</title>
+    <style>
+        #timer {
+            font-size: 60pt;
+        }
+
+        #lottery {
+            font-size: 60pt;
+            font-family: Impact, sans-serif;
+        }
+
+        #timebar {
+            width: 600px;
+            height: 20px;
+            background-color: green;
+        }
+    </style>
+
+    <script>
+        function func1() {
+            console.log("func1-1");
+            setTimeout(clearInterval, 1000,
+                setInterval(function() {
+                    console.log("func2-1");
+                    alert("時間到了！");
+                    console.log("func2-2");
+                }, 1000));
+            console.log("func1-2");
+            /*JS Timer的三種寫法
+            setTimeout(clearInterval, 5000, t1);
+            setTimeout(clearInterval, 5000, setInterval(func2, 1000));
+            setTimeout(clearInterval, 5000,
+                setInterval(function() {
+                    console.log("func2");
+                }, 1000));
+            */
+        }
+
+        function timerStart() {
+            time = 0;
+            T1 = setInterval(function() {
+                time++;
+                mm = Math.floor(time / 60);
+                ss = time % 60;
+                mm = (mm > 9) ? mm : "0" + mm;
+                ss = (ss > 9) ? ss : "0" + ss;
+                document.getElementById("timer").innerHTML = `${mm}:${ss}`;
+            }, 1000);
+        }
+
+        function timerStop() {
+            time ? clearInterval(T1) : alert("尚未開始計時！");
+        }
+        
+        function timerReset() {
+            time = 0;
+            document.getElementById("timer").innerHTML = "00:00";
+        }
+
+        function lottery() {
+            setTimeout(clearInterval, 3000,
+                setInterval(function() {
+                    randnum = Math.floor(Math.random() * 100);
+                    document.getElementById("lottery").innerHTML = (randnum > 9) ? randnum : "0" + randnum;
+                }, 100)
+            );
+        }
+
+        function timebarStart(timeout) {
+            tbWidth = 600;
+            tbCounter = timeout * 10;
+            tbUnit = tbWidth / tbCounter;
+            setTimeout(clearInterval, timeout * 1000,
+                setInterval(function() {
+                    tbCounter--;
+                    if (tbCounter > 150) {
+                        timebar.style.backgroundColor = "green";
+                    } else if (tbCounter > 100) {
+                        timebar.style.backgroundColor = "orange";
+                    } else if (tbCounter > 50) {
+                        timebar.style.backgroundColor = "red";
+                    }
+                    document.getElementById("timebar").style.width = (tbCounter * tbUnit) + "px"; 
+                }, 100)
+            );
+        }
+    </script>
+</head>
+
+<body>
+    <a href="index.html">回首頁</a>
+    <h2>0414筆記-JS計時器</h2>
+
+    <button onclick="func1();">計時</button>
+    <hr>
+    <div id="timer">00:00</div>
+    <button onclick="timerStart();">開始</button>
+    <button onclick="timerStop();">停止</button>
+    <button onclick="timerReset();">重設</button>
+    <hr>
+    <div id="lottery">LOTTERY</div>
+    <button onclick="lottery();">生成</button>
+    <hr>
+    <div id="timebar"></div>
+    <button onclick="timebarStart(20);">開始</button>
+</body>
+</html>

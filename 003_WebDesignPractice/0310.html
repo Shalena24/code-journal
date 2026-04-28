@@ -1,0 +1,112 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>0310筆記-漸層、動畫</title>
+    <style>
+        /* CSS color:
+            1.name
+            2.#HEX 00~FF
+            3.RGB(Red,Green,Blue) 0~255
+            4.RGBA(Red,Green,Blue,Alpha 0~1)
+            5.HSL(Hue(色相) 0~360,Saturation(飽和) 0~100%,Lightness(亮度) 0~100%)
+            6.HSLA(Hue,Saturation,Lightness,Alpha 0~1)
+            HSV（Hue, Saturation, Value）
+            CMYK(Cyan(水藍),Magenta(洋紅色),Yellow,Key plate)
+        */
+        .grad{
+            width:300px;
+            height:100px;
+            margin:10px 0px;
+            border: 1px black solid;
+            display:inline-block;
+        }
+
+        /*linear(線性的)-gradient(坡度)*/
+        #l1{
+            background: linear-gradient(red,yellow);
+        }
+        #l2{
+            /*to top, right, bottom, left, or 0~360deg*/
+            background: linear-gradient(to right,red,orange,yellow,green,blue,indigo,violet);
+            }
+        #l3{
+            background: linear-gradient(90deg,red 33%,white 33%,white 66%,blue 66%);
+        }
+        #l4{
+            background: repeating-linear-gradient(45deg,white 40%,blue 43%,white 55%);
+        }
+
+        /*radial(輻射狀的)-gradient(坡度)*/
+        #r1{
+            background: radial-gradient(gray,darkblue,black 70%);
+        }
+        #r2{
+            background: radial-gradient(circle,red,orange 30%,black 45%);
+        }
+        #r3{
+            background: repeating-radial-gradient(circle,red 30%,white 40%,red 50%);
+        }
+
+        /*conic(圓錐的)-gradient(坡度)*/
+        #c1{
+            background: conic-gradient(red,orange,yellow,green,blue);
+        }
+        #c2{
+            background: conic-gradient(from 60deg,red,orange,yellow,green,blue);
+        }
+        #c3{
+            background: repeating-conic-gradient(red 10%,white 15%,red 20%);
+        }
+
+        .anim{
+            width:300px;
+            height:80px;
+            margin:10px 0px;
+            display:inline-block;
+        }
+        #a1{
+            background: repeating-linear-gradient(45deg,white 30%,white 40%,red 40%,red 50%,white 50%,white 60%,blue 60%,blue 70%);
+            animation: k1 1s infinite linear;
+        }
+        @keyframes k1 {
+            0%{background: repeating-linear-gradient(45deg,white 30%,white 40%,red 40%,red 50%,white 50%,white 60%,blue 60%,blue 70%);}
+            33%{background: repeating-linear-gradient(45deg,blue 30%,blue 40%,white 40%,white 50%,red 50%,red 60%,white 60%,white 70%);}
+            66%{background: repeating-linear-gradient(45deg,white 30%,white 40%,blue 40%,blue 50%,white 50%,white 60%,red 60%,red 70%);}
+            100%{background: repeating-linear-gradient(45deg,red 30%,red 40%,white 40%,white 50%,blue 50%,blue 60%,white 60%,white 70%);}
+        }
+        #a2{
+            background: radial-gradient(circle,yellow,white 30%,black);
+            animation: k2 0.3s infinite linear;
+        }
+        @keyframes k2 {
+            0%{background: radial-gradient(circle,red 25%,white 30%,black 40%);}
+            20%{background: radial-gradient(circle,red 40%,white 45%,black 55%);}
+            40%{background: radial-gradient(circle,red 55%,white 60%,black 70%);}
+            60%{background: radial-gradient(circle,red 55%,white 60%,black 70%);}
+            80%{background: radial-gradient(circle,red 40%,white 45%,black 55%);}
+            100%{background: radial-gradient(circle,red 25%,white 30%,black 40%);}
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html">回首頁</a>
+    <h2>0310筆記-漸層、動畫</h2>
+
+    <div id="l1" class="grad"></div>
+    <div id="l2" class="grad"></div>
+    <div id="l3" class="grad"></div>
+    <div id="l4" class="grad"></div><br>
+    
+    <div id="r1" class="grad"></div>
+    <div id="r2" class="grad"></div>
+    <div id="r3" class="grad"></div><br>
+    
+    <div id="c1" class="grad"></div>
+    <div id="c2" class="grad"></div>
+    <div id="c3" class="grad"></div><br>
+    
+    <div id="a1" class="anim"></div>
+    <div id="a2" class="anim"></div>
+    <div id="a3" class="anim"></div><br>
+</body>
+</html>

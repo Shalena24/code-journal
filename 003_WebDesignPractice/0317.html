@@ -1,0 +1,120 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>0317筆記-框線</title>
+    <style>
+        div{
+            width:200px;
+            height:100px;
+            margin-bottom:10px;
+            border:1px black solid;
+            display:inline-block
+        }
+        #d1{
+            border-width:10px 20px 30px 40px;
+        }
+        #d2{
+            border-width:10px;
+            border-style:solid dashed dotted double;
+        }
+        #d3{
+            border:20px solid;
+            border-color:red yellow green blue;
+        }
+        #d4{
+            width:0px;
+            height:0px;
+            border-width:45px 70px 90px 140px;
+            border-style:solid transparent;
+            border-color:red yellow green blue;
+        }
+
+        /*radius(半徑)*/
+        .radius{
+            display:inline-block;
+        }
+        #r1{
+            border-radius:10px 20px 30px 40px;
+        }
+        #r2{
+            border-radius:20px;
+        }
+        #r3{
+            border-radius:50%;
+        }
+        #r4{
+            border-radius:100% 100% 0 0;
+        }
+        #r5{
+            border-radius:50px 50px 0 0;
+        }
+        #r6{
+            border-radius:100px 100px 0 0;
+        }
+        #r7{
+            width:0px;
+            height:0px;
+            border-width:100px 100px 0px 100px;
+            border-radius:100px 100px 0 0;
+            border-color:red yellow green blue;
+        }
+
+        /*canvas(油畫布)*/
+        #canvas{
+            width:600px;
+            height:400px;
+            border:1px solid black;
+            position:relative;
+        }
+        #item1{
+            background-color:darkblue;
+            position:absolute;
+            top:110px;
+            left:130px;
+            z-index:30;
+            transform:rotate(170deg);
+        }
+        #item2{
+            background-color:red;
+            position:absolute;
+            top:170px;
+            left:180px;
+            z-index:10;
+        }
+        #item3{
+            background-color:yellow;
+            position:absolute;
+            top:100px;
+            left:260px;
+            z-index:20;
+            transform:
+                rotate(40deg)/*順時針旋轉(角度)*/
+                translate(0px,0px)/*移動(向右,向下)*/
+                scale(1)/*放大(倍率)*/
+                skew(0deg,0deg);/*傾斜(上下,左右)*/
+        }
+    </style>
+</head>
+<body>
+    <p><a href="index.html">回首頁</a></p>
+    <h2>0317筆記-框線</h2>
+
+    <div id="d1"></div>
+    <div id="d2"></div><br>
+    <div id="d3"></div>
+    <div id="d4"></div><br>
+    <div id="r1" class="radius"></div>
+    <div id="r2" class="radius"></div>
+    <div id="r3" class="radius"></div>
+    <div id="r4" class="radius"></div>
+    <div id="r5" class="radius"></div>
+    <div id="r6" class="radius"></div>
+    <div id="r7" class="radius"></div>
+    <hr>
+    <div id="canvas">
+        <div id="item1"></div>
+        <div id="item2"></div>
+        <div id="item3"></div>
+    </div>
+</body>
+</html>
